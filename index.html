@@ -19,62 +19,74 @@
 * { box-sizing: border-box; }
 html { color-scheme: light dark; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 19px/1.62 "Instrument Sans", system-ui, sans-serif; }
-main { max-width: 668px; margin: 0 auto; padding: 72px 24px 96px; }
+main { max-width: 668px; margin: 0 auto; padding: 72px 24px 64px; }
+main > p { max-width: 560px; margin: 0 0 20px; }
+main > .lines { margin-top: 40px; line-height: 1.85; }
+main > .big, .big { margin: 48px 0 20px; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
 a { color: var(--link); text-underline-offset: 3px; }
-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 56px; font-size: 17px; }
-header strong, h2 { font-weight: 600; }
-nav { display: flex; gap: 24px; }
 h1 { margin: 0 0 32px; font-size: clamp(32px, 7vw, 42px); line-height: 1.14; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-article p { margin: 0 0 22px; }
-section, form { margin-top: 56px; }
-h2 { margin: 0 0 12px; font-size: 19px; }
-label { display: block; margin-bottom: 12px; font-size: 17px; font-weight: 500; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 32px; }
+img { display: block; width: 100%; height: auto; border-radius: 4px; }
+section { margin-top: 56px; }
+#newsletter { margin: 56px 0 72px; }
+#newsletter .big { margin: 0 0 10px; }
+h2 { margin: 0 0 12px; font-size: 19px; font-weight: 600; }
+label { display: block; margin-bottom: 16px; font-size: 18px; line-height: 1.5; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 input, button { height: 48px; border-radius: 6px; font: inherit; font-size: 17px; }
 input { flex: 1 1 240px; min-width: 0; padding: 0 14px; border: 1px solid var(--field); background: var(--bg); color: var(--text); }
 button { padding: 0 22px; border: 0; background: var(--text); color: var(--bg); font-weight: 500; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-table { width: 100%; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
-th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
-thead th, .day { color: var(--muted); }
-ul { margin: 0; padding: 0; list-style: none; font-size: 18px; }
-li { display: flex; gap: 24px; padding: 5px 0; }
-.day { flex: 0 0 64px; }
-#rules ul, #year ul { list-style: none; margin: 0; padding: 0; font-size: 19px; }
-#rules li { display: block; padding: 4px 0; }
+ul { margin: 0; padding: 0 0 0 20px; }
+li { padding: 4px 0; }
 #rules p { margin: 18px 0 0; }
-#count { margin: 0 0 16px; }
-.month { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.month span { flex: 0 0 32px; font-size: 14px; line-height: 1; color: var(--muted); }
-.month div { flex: 1; display: grid; grid-template-columns: repeat(31, minmax(0, 1fr)); gap: 3px; }
-.month i { aspect-ratio: 1; border-radius: 2px; background: var(--line); }
-.month i.kept { background: #1d7a4a; }
-.month i.broke { background: #f0626a; }
-.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
-.key span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 2px; background: var(--c); }
-#broken li { display: block; padding: 4px 0; }
-#broken:not(:empty) { margin-top: 20px; }
-@media (max-width: 480px) { .month div { gap: 2px; } }
+footer { max-width: 668px; margin: 0 auto; padding: 0 24px 56px; font-size: 17px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+footer a { padding: 8px 0; }
+@media (max-width: 480px) {
+  main { padding-top: 32px; }
+  body { font-size: 18px; }
+  h1 { margin-bottom: 20px; }
+  .big, main > .big { font-size: 25px; }
+  .row { flex-wrap: nowrap; }
+  input { flex-basis: 0; }
+  button { padding: 0 16px; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <strong>Rohit</strong>
-  <nav><a href="#rules">Rules</a><a href="#year">The year</a><a href="#newsletter">Newsletter</a></nav>
-</header>
+<h1>I've never loved or respected my body, and it shows.</h1>
+<div class="photos">
+  <img src="images/side.jpg" width="800" height="1050" alt="Rohit from the side without a shirt, head down, shoulders rounded, belly out">
+  <img src="images/cheek.jpg" width="800" height="1050" alt="Close-up of Rohit's cheek, with acne scars">
+</div>
+<p class="lines">I fall sick often.<br>
+My back hurts sometimes.<br>
+Treks are hard for me.<br>
+I avoid taking photos without filters.</p>
+<p>This shouldn't happen at my age. How much more of my life will I spend like this?</p>
+<p>It's just one life. Why can't I be at my best health?</p>
+<p>A lot is working against me: society, companies that profit from my bad habits, even my own brain. But so what?</p>
+<p>I know what to do. I can get healthy food. I can find people online who are doing this too. I even have AI to help me plan.</p>
+<p>So why can't I do it?</p>
+<p class="big">Guess <em>I AM going to do it.</em></p>
+<p>For 365 days, I'm giving it everything: food, sleep, training, and whatever else it takes.</p>
+<p>I'll publish the numbers and the photos, good or bad.</p>
 
-<article id="post">
-  <h1>How healthy can one human get in 365 days?</h1>
-  <p>I'm going to turn 31 in a few months. How much more of my life will I spend in mediocrity? It's just one life. Why can't I be at my best health?</p>
-  <p>There are things working against me: how society lives, companies that profit from my bad habits, and even parts of my own brain. But so what? There is so much that can help me too. The right knowledge is available. Healthy food is available. The internet can help me meet and befriend health-conscious people. AI assistants with PhD-level intelligence are available 24/7. Why can't I do it?</p>
-  <p>Guess I AM going to do it.</p>
-  <p>For 365 days, I'm giving it everything: food, sleep, training, and whatever else it takes. I'll publish the numbers, the photos, what works, and what doesn't.</p>
-  <p>Ride along.</p>
-</article>
+<section id="newsletter">
+<p class="big">Ride along.</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/rohitdotbio" method="post">
+  <label for="email">Twice a week I'll write what's working and what isn't.</label>
+  <div class="row">
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button type="submit">Ride along</button>
+  </div>
+</form>
+</section>
 
 <section id="rules">
-  <h2>The rules</h2>
+  <h2>The rules:</h2>
   <ul>
     <li>No alcohol. No smoking.</li>
     <li>Homemade food only. No added sugar, nothing fried. 5 outside meals a month.</li>
@@ -83,62 +95,10 @@ li { display: flex; gap: 24px; padding: 5px 0; }
   </ul>
   <p>If I'm sick or injured, I rest. If I break a rule, I'll post it by the next day. If I quit, this page stays up, with the date I quit at the top.</p>
 </section>
-
-<section id="year">
-  <h2>The year</h2>
-  <p id="count"></p>
-  <div id="squares" role="img" aria-label="One square for each day of 2027"></div>
-  <p class="key"><span style="--c:#1d7a4a">Kept every rule</span><span style="--c:#f0626a">Broke one</span><span style="--c:var(--line)">Still to come</span></p>
-  <ul id="broken"></ul>
-</section>
-
-<form id="newsletter" action="https://buttondown.com/api/emails/embed-subscribe/rohitdotbio" method="post">
-  <label for="email">Newsletter: Dear Body, two letters a week</label>
-  <div class="row">
-    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-    <button type="submit">Ride along</button>
-  </div>
-</form>
-
-<!-- LOG: add the newest day at the top by copying one <li> line. -->
-<section id="log">
-  <h2>Log</h2>
-  <ul>
-    <li><span class="day">Day 0</span><a href="#post">Why I'm doing this</a></li>
-  </ul>
-</section>
 </main>
-<script>
-/* EVERY NIGHT: add one line below.
-   A good day:  "2027-01-01": "kept",
-   A bad day:   "2027-01-02": "Two samosas at a wedding", */
-const days = {
-};
 
-const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const squares = document.getElementById("squares"), broken = document.getElementById("broken");
-let kept = 0, broke = 0;
-names.forEach((name, m) => {
-  const row = document.createElement("div"), label = document.createElement("span"), grid = document.createElement("div");
-  row.className = "month"; label.textContent = name; row.append(label, grid);
-  const total = new Date(2027, m + 1, 0).getDate();
-  for (let d = 1; d <= total; d++) {
-    const entry = days[`2027-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`];
-    const square = document.createElement("i");
-    if (entry === "kept") { square.className = "kept"; kept++; }
-    else if (entry) {
-      square.className = "broke"; broke++;
-      const li = document.createElement("li");
-      li.textContent = `${d} ${name}: ${entry}`;
-      broken.append(li);
-    }
-    grid.append(square);
-  }
-  squares.append(row);
-});
-const summary = kept + broke === 0 ? "Started January 1, 2027." : `${kept} kept, ${broke} broken, ${365 - kept - broke} to go.`;
-document.getElementById("count").textContent = summary;
-squares.setAttribute("aria-label", "One square for each day of 2027. " + summary);
-</script>
+<footer>
+  <nav aria-label="Page"><a href="#rules">Rules</a><a href="#newsletter">Newsletter</a><a href="https://x.com/rohitdotbio">X</a></nav>
+</footer>
 </body>
 </html>
