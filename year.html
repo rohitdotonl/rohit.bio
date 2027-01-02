@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every day and the full rules | Rohit</title>
+<meta name="description" content="Every day of my 365, kept or broken, and the full rules.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #fff; --text: #17191c; --muted: #5c626b; --link: #1b3fc4; --line: #d9dce0; --field: #7b8088; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15171a; --text: #eceef0; --muted: #a3a9b2; --link: #9db4ff; --line: #33373d; --field: #7b8088; }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 19px/1.62 "Instrument Sans", system-ui, sans-serif; }
+main { max-width: 668px; margin: 0 auto; padding: 72px 24px 64px; }
+main > p { max-width: 560px; margin: 0 0 20px; }
+a { color: var(--link); text-underline-offset: 3px; }
+h1 { margin: 0 0 32px; font-size: clamp(32px, 7vw, 42px); line-height: 1.14; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+section { margin-top: 56px; }
+h2 { margin: 0 0 12px; font-size: 19px; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+footer { max-width: 668px; margin: 0 auto; padding: 0 24px 56px; font-size: 17px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+footer a { padding: 8px 0; }
+@media (max-width: 480px) {
+  main { padding-top: 32px; }
+  body { font-size: 18px; }
+  h1 { margin-bottom: 20px; }
+}
+h2 { margin-bottom: 8px; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; }
+h3 { margin: 32px 0 6px; font-size: 19px; font-weight: 600; }
+section p { max-width: 560px; margin: 0 0 12px; }
+#broken { margin: 0; padding: 0; list-style: none; }
+#count { margin: 0 0 16px; }
+.month { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.month span { flex: 0 0 32px; font-size: 14px; line-height: 1; color: var(--muted); }
+.month div { flex: 1; display: grid; grid-template-columns: repeat(31, minmax(0, 1fr)); gap: 3px; }
+.month i { aspect-ratio: 1; border-radius: 2px; background: var(--line); }
+.month i.kept { background: #1d7a4a; }
+.month i.broke { background: #f0626a; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.key span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 2px; background: var(--c); }
+#broken li { padding: 4px 0; }
+#broken:not(:empty) { margin-top: 20px; }
+@media (max-width: 480px) { .month div { gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Every day, kept or broken</h1>
+  <p id="count"></p>
+  <div id="squares" role="img" aria-label="One square for each day of 2027"></div>
+  <p class="key"><span style="--c:#1d7a4a">Kept every rule</span><span style="--c:#f0626a">Broke one</span><span style="--c:var(--line)">Still to come</span></p>
+  <ul id="broken"></ul>
+
+<section id="rules">
+  <h2>The full rules</h2>
+  <p>A day is green if I didn't drink or smoke, kept the food rules, and got to bed on time or used one of my three exceptions. Exercise and distance are monthly targets, so they don't change a day's colour.</p>
+  <h3>Alcohol and smoking</h3>
+  <p>None. That includes toasts, vapes and hookah.</p>
+  <h3>Food</h3>
+  <p>If someone cooked it to sell it, it isn't homemade. My own cooking counts, and so does food cooked by family, a friend or a cook I hire. Tiffin services and packaged snacks don't count.</p>
+  <p>No sugar, jaggery, honey or syrup in homemade food, and nothing deep-fried.</p>
+  <p>Food with a single ingredient is fine anywhere, with nothing added except salt: fruit, plain nuts, roasted chana, curd, milk, paneer, boiled eggs.</p>
+  <h3>Outside meals</h3>
+  <p>Five a month, and they can be anything. Beyond those five, even a bite breaks the rule.</p>
+  <p>No wedding food at all, and no outside drinks or juice.</p>
+  <h3>Exercise</h3>
+  <p>60 hours a month of time set aside only for exercise. At least 20 of those hours are strength training, and no more than 4 hours count in a day.</p>
+  <h3>On foot</h3>
+  <p>200 km a month, separate from the 60 hours. Walking at a desk counts. Cycling doesn't.</p>
+  <h3>Bed by 10</h3>
+  <p>Lights off, and screens off except a Kindle. I get three exceptions a month.</p>
+  <h3>When the rules stop</h3>
+  <p>If I'm sick or injured, the exercise and sleep rules stop. Being tired isn't being sick.</p>
+  <p>In a family emergency, all the rules stop.</p>
+  <p>Medicine never counts as breaking a rule.</p>
+  <h3>When I break one</h3>
+  <p>I post it by the next day, and I log every break separately. If I miss a monthly target, I publish the real total.</p>
+</section>
+</main>
+
+<footer>
+  <nav aria-label="Page"><a href="/">Home</a><a href="/#newsletter">Newsletter</a><a href="https://x.com/rohitdotbio">X</a></nav>
+</footer>
+<script>
+/* EVERY NIGHT: add one line below.
+   A good day:  "2027-01-01": "kept",
+   A bad day:   "2027-01-02": "Two samosas at a wedding", */
+const days = {
+  "2027-01-01": "kept",
+};
+
+const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const squares = document.getElementById("squares"), broken = document.getElementById("broken");
+let kept = 0, broke = 0;
+names.forEach((name, m) => {
+  const row = document.createElement("div"), label = document.createElement("span"), grid = document.createElement("div");
+  row.className = "month"; label.textContent = name; row.append(label, grid);
+  const total = new Date(2027, m + 1, 0).getDate();
+  for (let d = 1; d <= total; d++) {
+    const entry = days[`2027-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`];
+    const square = document.createElement("i");
+    if (entry === "kept") { square.className = "kept"; kept++; }
+    else if (entry) {
+      square.className = "broke"; broke++;
+      const li = document.createElement("li");
+      li.textContent = `${d} ${name}: ${entry}`;
+      broken.append(li);
+    }
+    grid.append(square);
+  }
+  squares.append(row);
+});
+const summary = kept + broke === 0 ? "Started January 1, 2027." : `${kept} kept, ${broke} broken, ${365 - kept - broke} to go.`;
+document.getElementById("count").textContent = summary;
+squares.setAttribute("aria-label", "One square for each day of 2027. " + summary);
+</script>
+</body>
+</html>
